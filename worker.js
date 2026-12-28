@@ -30,9 +30,10 @@ export default {
     if (url.pathname === "/tg-webhook" && request.method === "POST") {
       return await handleTelegramWebhook(request, env);
     }
-    if (url.pathname === "/setup") {
+if (url.pathname === "/setup") {
   const hook = url.origin + "/tg-webhook";
-  const r = await fetch("https://telegram.org" + env.TG_BOT_TOKEN + "/setWebhook?url=" + encodeURIComponent(hook));
+  const tgApi = "https://api." + "telegram.org/bot";
+  const r = await fetch(tgApi + env.TG_BOT_TOKEN + "/setWebhook?url=" + encodeURIComponent(hook));
   return new Response(await r.text(), { headers: { "Content-Type": "application/json" } });
 }
 
