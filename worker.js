@@ -1,7 +1,7 @@
 const GITHUB_OWNER = "Svoltix";
 const GITHUB_REPO = "ApertLauncher";
 const GITHUB_FILE = "servers.json";
-const CLOUDTIPS_URL = "https://cloudtips.ru";
+const CLOUDTIPS_URL = "https://pay.cloudtips.ru/p/e98271ea";
 
 const PRICES = {
   basic_7:  { label: "Базовый — 7 дней",  days: 7,  price: 150, vip: false },
@@ -14,6 +14,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // 1. Страница заказа рекламы
     if (url.pathname === "/order") {
       if (request.method === "GET") {
         return new Response(renderOrderPage(), {
@@ -25,10 +26,12 @@ export default {
       }
     }
 
+    // 2. Вебхук от Telegram-бота
     if (url.pathname === "/tg-webhook" && request.method === "POST") {
       return await handleTelegramWebhook(request, env);
     }
 
+    // 3. Авторизация Ely.by для лаунчера
     if (request.method === "OPTIONS") {
       return new Response(null, {
         headers: {
@@ -51,7 +54,7 @@ export default {
       }
       if (body.refresh_token) params.append("refresh_token", body.refresh_token);
 
-      const elyRes = await fetch("https://ely.by", {
+      const elyRes = await fetch("https://account.ely.by/api/oauth2/v1/token", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: params.toString()
@@ -98,7 +101,7 @@ async function handleOrderSubmit(request, env) {
     `👤 <b>Контакт:</b> ${escapeHtml(contact || "не указан")}\n\n` +
     `<i>Проверь поступление ${plan.price} ₽ с кодом #${orderId} в Т-Банке:</i>`;
 
-  await fetch(`https://telegram.org{env.TG_BOT_TOKEN}/sendMessage`, {
+  await fetch("https://api.telegram.org/bot" + env.TG_BOT_TOKEN + "/sendMessage", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -150,7 +153,7 @@ async function handleTelegramWebhook(request, env) {
 }
 
 async function publishServerToGitHub(env, order) {
-  const apiUrl = `https://github.com{GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
+  const apiUrl = "https://api.github.com/repos/" + GITHUB_OWNER + "/" + GITHUB_REPO + "/contents/" + GITHUB_FILE;
   const headers = {
     "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
     "User-Agent": "ApertLauncher-Worker",
@@ -190,7 +193,7 @@ async function publishServerToGitHub(env, order) {
 }
 
 async function answerCallback(env, callbackId, text) {
-  await fetch(`https://telegram.org{env.TG_BOT_TOKEN}/answerCallbackQuery`, {
+  await fetch("https://api.telegram.org/bot" + env.TG_BOT_TOKEN + "/answerCallbackQuery", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ callback_query_id: callbackId, text })
@@ -198,7 +201,7 @@ async function answerCallback(env, callbackId, text) {
 }
 
 async function editTgMessage(env, chatId, messageId, newText) {
-  await fetch(`https://telegram.org{env.TG_BOT_TOKEN}/editMessageText`, {
+  await fetch("https://api.telegram.org/bot" + env.TG_BOT_TOKEN + "/editMessageText", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ chat_id: chatId, message_id: messageId, text: newText, parse_mode: "HTML" })
