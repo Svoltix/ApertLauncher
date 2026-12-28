@@ -1,0 +1,11 @@
+{
+  "name": "young-resonance-5f03",
+  "main": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "kv_namespaces": [
+    {
+      "binding": "ADS_KV",
+      "id": "2c753dfe82c6402fa21ad38a62622491"
+    }
+  ]
+}
