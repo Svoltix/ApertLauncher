@@ -5,7 +5,7 @@
 
 ⚠️ Текущий статус: публичное бета-тестирование (v0.8.1-beta). Если вы нашли баг или хотите предложить идею — создайте обращение во вкладке [Issues](https://github.com/Svoltix/ApertLauncher/issues).
 
-[![Скачать для Windows](https://img.shields.io/badge/Download_for_Windows-v0.8.1--beta-2ea44f?style=for-the-badge&logo=windows)](https://github.com/Svoltix/ApertLauncher/releases)
+[![Скачать для Windows](https://img.shields.io/badge/Скачать для Windows-v0.8.1--beta-2ea44f?style=for-the-badge&logo=windows)](https://github.com/Svoltix/ApertLauncher/releases)
 
 🚀 Основные возможности
 
@@ -24,7 +24,7 @@
 
 1. Перейдите в раздел [Releases](https://github.com/Svoltix/ApertLauncher/releases) и скачайте актуальный файл ApertLauncher.exe.
 2. Запустите файл — установка не требуется, все нужные компоненты уже вшиты внутрь.
-3. Данные игры по умолчанию сохраняются в %appdata%\.apert (путь можно изменить в настройках лаунчера).
+3. Данные игры по умолчанию сохраняются в `%appdata%\.apert` (путь можно изменить в настройках лаунчера).
 
 
 💛 Поддержка и размещение серверов
