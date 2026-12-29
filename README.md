@@ -20,5 +20,7 @@
 💛 Поддержка и размещение серверов
 
 • Поддержать разработку: [CloudTips](https://pay.cloudtips.ru/p/e98271ea)
+
 • Разместить свой сервер в лаунчере: [Оформить заявку](https://young-resonance-5f03.fedorovdaniil23-03.workers.dev/order)
+
 Разработчик: Svoltix. Apert Launcher является неофициальным продуктом и не связан с Mojang Studios или Microsoft.
