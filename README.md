@@ -5,8 +5,7 @@
 
 ⚠️ Текущий статус: публичное бета-тестирование (v0.8.1-beta). Если вы нашли баг или хотите предложить идею — создайте обращение во вкладке [Issues](https://github.com/Svoltix/ApertLauncher/issues).
 
-[![Скачать для Windows]([https://shields.io](https://img.shields.io/badge/Download_for_Windows-v0.8.1--beta-2ea44f?style=for-the-badge&logo=windows)]([https://github.com](https://github.com/Svoltix/ApertLauncher/releases
-)
+[![Скачать для Windows](https://img.shields.io/badge/Download_for_Windows-v0.8.1--beta-2ea44f?style=for-the-badge&logo=windows)](https://github.com/Svoltix/ApertLauncher/releases)
 
 🚀 Основные возможности
 
