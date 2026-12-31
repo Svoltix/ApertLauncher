@@ -1,10 +1,1 @@
-[
-  {
-    "Name": "Hypixel Network",
-    "Description": "Тест реального пинга с GitHub",
-    "Ip": "mc.hypixel.net",
-    "Version": "1.20.1",
-    "IsPromoted": true,
-    "ExpiresAt": "2027-01-01T00:00:00Z"
-  }
-]
+[]
